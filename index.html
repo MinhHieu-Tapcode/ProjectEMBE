@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Bé Yêu Của Anh 🌸</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Background Particles (Petals & Bubbles) -->
+    <div id="particle-container"></div>
+
+    <!-- Native HTML5 Audio Player -->
+    <audio id="bg-music" src="Em.mp3" preload="auto" loop></audio>
+
+    <!-- Background Music Audio Fallback if YT API is blocked (using royalty free alternative or warning) -->
+    <!-- We prioritize the custom YouTube player control -->
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="sparkle-text">Nạp Năng Lượng Cho Công Chúa Của Anh 💖</h1>
+            <p class="subtitle">Hôm nay em mệt rồi đúng không? Vào đây anh ôm một cái nào! 🥰</p>
+        </header>
+
+        <!-- Main Layout: Grid on Desktop, Stack on Mobile -->
+        <main class="main-content">
+            
+            <!-- Left Panel: The Polaroid Photo -->
+            <section class="photo-section">
+                <div class="polaroid-wrapper">
+                    <!-- Top Ribbon Decorative -->
+                    <div class="ribbon"></div>
+                    <div class="polaroid-card" id="polaroid-card">
+                        <div class="polaroid-img-container">
+                            <img src="79cda220-2965-41d7-8731-e1464a632dec.jpg" alt="Cô gái của anh" class="polaroid-img">
+                            <!-- Floating Hearts Container specific to photo -->
+                            <div id="heart-burst-container"></div>
+                        </div>
+                        <div class="polaroid-caption">
+                            <h3>Bé ngoan của anh 🌸</h3>
+                            <p>Nụ cười của em làm cả thế giới bừng sáng đấy!</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Action Button under Photo -->
+                <button class="btn btn-headpat" id="btn-headpat">
+                    <span class="btn-icon">💖</span>
+                    <span class="btn-text">Xoa đầu nhận năng lượng</span>
+                </button>
+                <div id="headpat-bubble" class="speech-bubble hidden"></div>
+            </section>
+
+            <!-- Right Panel: Interactive Tabs -->
+            <section class="interactive-section">
+                <!-- Tab Headers -->
+                <div class="tab-headers">
+                    <button class="tab-btn active" data-tab="tab-letter">
+                        <svg class="tab-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        Thư Gửi Bé Yêu
+                    </button>
+                    <button class="tab-btn" data-tab="tab-vitamin">
+                        <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Vitamin Vui Vẻ
+                    </button>
+                    <button class="tab-btn" data-tab="tab-checklist">
+                        <svg class="tab-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        Yêu Bản Thân
+                    </button>
+                </div>
+
+                <!-- Tab Contents Container -->
+                <div class="tab-contents">
+                    <!-- Tab 1: Letter -->
+                    <div class="tab-content active" id="tab-letter">
+                        <div class="envelope-wrapper" id="envelope-wrapper">
+                            <div class="envelope" id="envelope">
+                                <div class="flap"></div>
+                                <div class="pocket"></div>
+                                <div class="letter-preview">
+                                    <p>Nhấp để mở thư ❤️</p>
+                                </div>
+                            </div>
+                            <!-- Actual Letter Component (hidden inside envelope initially) -->
+                            <div class="scroll-letter hidden" id="scroll-letter">
+                                <div class="letter-header">
+                                    <span class="letter-stamp">🌸</span>
+                                    <h4>Thư Gửi Công Chúa Nhỏ 💌</h4>
+                                </div>
+                                <div class="letter-body">
+                                    <p>Anh biết dạo này em đang mệt và có nhiều chuyện khiến em áp lực. Anh không chắc mình có thể giải quyết hết mọi thứ cho em, nhưng anh muốn em biết rằng em không phải cố gắng một mình đâu.</p>
+                                    <p>Có những ngày mọi thứ không như ý, có lúc cảm thấy bản thân kiệt sức hay mất động lực, điều đó hoàn toàn bình thường. Em đã cố gắng rất nhiều rồi, và anh thật sự luôn tự hào về em.</p>
+                                    <p>Nếu mệt quá thì nghỉ một chút cũng được, không cần lúc nào cũng phải mạnh mẽ. Anh chỉ mong em giữ gìn sức khỏe, ngủ đủ giấc và đừng tự tạo quá nhiều áp lực cho bản thân.</p>
+                                    <p>Dù hôm nay có tệ thế nào thì ngày mai vẫn sẽ ổn hơn từng chút một. Và dù chuyện gì xảy ra, anh vẫn sẽ ở đây, nghe em than vãn, động viên em và đồng hành cùng em.</p>
+                                    <p class="signature">Cố lên cô gái của anh nhé ❤️</p>
+                                </div>
+                                <button class="btn btn-close-letter" id="btn-close-letter">Gấp thư lại</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Vitamin Box -->
+                    <div class="tab-content" id="tab-vitamin">
+                        <div class="vitamin-container">
+                            <p class="vitamin-intro">Khi mệt mỏi hay buồn phiền, hãy click vào chiếc hộp phép thuật bên dưới để nhận một "viên thuốc tinh thần" ngọt ngào nhé! 💊✨</p>
+                            
+                            <div class="gift-box-wrapper">
+                                <div class="gift-box" id="gift-box">
+                                    <div class="box-lid"></div>
+                                    <div class="box-body"></div>
+                                    <div class="box-ribbon"></div>
+                                </div>
+                            </div>
+
+                            <div class="vitamin-result-card hidden" id="vitamin-result-card">
+                                <div class="quote-symbol">“</div>
+                                <p class="vitamin-text" id="vitamin-text">Hôm nay em đã cố gắng nhiều rồi, nghỉ ngơi thôi nào...</p>
+                                <div class="quote-symbol text-right">”</div>
+                            </div>
+                            
+                            <p class="hint-text">Bấm vào hộp quà để mở thông điệp mới!</p>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Checklist -->
+                    <div class="tab-content" id="tab-checklist">
+                        <div class="checklist-container">
+                            <h3>Nhiệm Vụ Nhỏ Cho Ngày Hôm Nay 📝</h3>
+                            <p class="checklist-intro">Lúc mệt mỏi, đừng làm gì to tát cả. Chỉ cần hoàn thành những việc siêu nhỏ này để chăm sóc bản thân em nhé:</p>
+                            
+                            <div class="checklist-items">
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="quest-checkbox" data-index="0">
+                                    <span class="custom-checkbox"></span>
+                                    <span class="item-text">Uống một cốc nước ấm thật từ từ 🥤</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="quest-checkbox" data-index="1">
+                                    <span class="custom-checkbox"></span>
+                                    <span class="item-text">Duỗi vai, vươn người thở phào một cái 🧘‍♀️</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="quest-checkbox" data-index="2">
+                                    <span class="custom-checkbox"></span>
+                                    <span class="item-text">Nhắm mắt nghỉ ngơi hoàn toàn trong 5 phút 🧸</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="quest-checkbox" data-index="3">
+                                    <span class="custom-checkbox"></span>
+                                    <span class="item-text">Tự nhủ thầm: "Mình đã làm rất tốt rồi" và nhớ rằng anh luôn thương em ❤️</span>
+                                </label>
+                            </div>
+
+                            <!-- Success Badge -->
+                            <div class="success-badge hidden" id="success-badge">
+                                <div class="badge-icon">🏆✨</div>
+                                <h4>Nhiệm vụ hoàn thành xuất sắc!</h4>
+                                <p>Bé ngoan giỏi nhất quả đất! Giờ thì nhắm mắt ngủ một giấc ngon lành nhé, thế giới ngoài kia cứ để anh lo! 🥰</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Music Player (Styled Retro CD Player) -->
+        <footer class="music-player-bar">
+            <div class="player-container">
+                <!-- CD Disc Cover Art -->
+                <div class="disc-wrapper">
+                    <div class="disc-grooves" id="music-disc">
+                        <img src="79cda220-2965-41d7-8731-e1464a632dec.jpg" alt="Mini Album" class="disc-art">
+                        <div class="center-hole"></div>
+                    </div>
+                </div>
+
+                <!-- Song Info -->
+                <div class="song-info">
+                    <span class="song-title">Em</span>
+                    <span class="song-artist">Binz 🌹</span>
+                    <!-- Wave Animation when playing -->
+                    <div class="music-waves" id="music-waves">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <!-- Player Controls -->
+                <div class="player-controls">
+                    <button class="control-btn" id="btn-play-pause" title="Phát / Dừng">
+                        <!-- Play SVG Icon -->
+                        <svg class="control-icon" id="play-icon" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <!-- Pause SVG Icon (hidden initially) -->
+                        <svg class="control-icon hidden" id="pause-icon" viewBox="0 0 24 24">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- Progress Bar Slider -->
+                    <div class="progress-container">
+                        <span class="time-label" id="current-time">0:00</span>
+                        <input type="range" class="seek-slider" id="seek-slider" min="0" max="100" value="0">
+                        <span class="time-label" id="total-duration">--:--</span>
+                    </div>
+
+                    <!-- Volume Control -->
+                    <div class="volume-container">
+                        <button class="control-btn" id="btn-mute" title="Mute/Unmute">
+                            <svg class="control-icon" id="volume-icon" viewBox="0 0 24 24">
+                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                            </svg>
+                        </button>
+                        <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70">
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Canvas Confetti Elements -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
